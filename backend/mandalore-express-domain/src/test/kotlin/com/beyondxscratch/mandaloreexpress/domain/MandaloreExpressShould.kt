@@ -1,23 +1,24 @@
 package com.beyondxscratch.mandaloreexpress.domain
 
-import com.beyondxscratch.mandaloreexpress.domain.api.BookSpaceTrains
+import com.beyondxscratch.mandaloreexpress.domain.booking.api.BookSpaceTrains
 import com.beyondxscratch.mandaloreexpress.domain.api.BookSpaceTrainsShould
-import com.beyondxscratch.mandaloreexpress.domain.api.RetrieveSpacePorts
+import com.beyondxscratch.mandaloreexpress.domain.search.api.RetrieveSpacePorts
 import com.beyondxscratch.mandaloreexpress.domain.api.RetrieveSpacePortsShould
-import com.beyondxscratch.mandaloreexpress.domain.api.SearchForSpaceTrains
+import com.beyondxscratch.mandaloreexpress.domain.search.api.SearchForSpaceTrains
 import com.beyondxscratch.mandaloreexpress.domain.api.SearchForSpaceTrainsShould
-import com.beyondxscratch.mandaloreexpress.domain.api.SelectSpaceTrain
+import com.beyondxscratch.mandaloreexpress.domain.search.api.SelectSpaceTrain
 import com.beyondxscratch.mandaloreexpress.domain.api.SelectSpaceTrainShould
-import com.beyondxscratch.mandaloreexpress.domain.spi.InMemoryBookings
-import com.beyondxscratch.mandaloreexpress.domain.spi.InMemorySearches
-import com.beyondxscratch.mandaloreexpress.domain.spi.InMemorySpacePorts
+import com.beyondxscratch.mandaloreexpress.domain.search.SpaceTrainsFinder
+import com.beyondxscratch.mandaloreexpress.domain.booking.spi.InMemoryBookings
+import com.beyondxscratch.mandaloreexpress.domain.search.spi.InMemorySearches
+import com.beyondxscratch.mandaloreexpress.domain.search.spi.InMemorySpacePorts
 import org.junit.jupiter.api.BeforeEach
 
 class MandaloreExpressShould(@RoundTrip val search: Search) : RetrieveSpacePortsShould, SearchForSpaceTrainsShould,
     SelectSpaceTrainShould, BookSpaceTrainsShould {
 
     private val mandaloreExpress =
-        MandaloreExpress(
+        SpaceTrainsFinder(
             InMemorySpacePorts(),
             InMemorySearches(),
             InMemoryBookings()
